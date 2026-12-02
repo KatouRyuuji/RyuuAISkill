@@ -26,7 +26,7 @@ A misreading shows up in the restatement, where it costs one message to correct.
 /sharpen write the onboarding doc for the new billing service.
 ```
 
-The agent restates your goal in plain language, names what an expert would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. It hands back your prompt rewritten around that understanding and doesn't do the task. Send the rewrite when it reads right.
+The agent clarifies your real intent, elevates, professionalizes, and broadens the prompt without adding unrequested constraints, boundaries, or verification steps, and hands back a clean rewritten prompt without doing the task. Send the rewrite when it reads right.
 
 ## Prototype before you pick
 

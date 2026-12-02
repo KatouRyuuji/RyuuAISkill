@@ -1,22 +1,39 @@
 ---
 name: sharpen
-description: "Clarify the real goal, raise the ambition, and rewrite the prompt without silently expanding its scope. Use for /sharpen."
+description: 明确需求，并将提示词优化、拔高、专业化、扩宽为高信号密度的重写版本。严禁擅自追加用户未要求的约束、边界、验证或测试，避免分散下游 LLM 注意力。显式调用，默认不自动触发。Use for /sharpen, "优化提示词", "重写提示词", "拔高提示词", "明确需求".
 disable-model-invocation: true
 ---
 
-Before rewriting the prompt, clarify the task and raise its ambition:
+# Sharpen — 提示词优化、专业化与需求澄清
 
-1. Restate in plain language what I want, what problem I'm trying to solve, and what I may actually mean. Trace the requested task to the result it should produce and the purpose that result serves. Ask when the intent is unclear. Do not assume the requested artifact is the best way to serve that purpose.
-2. Aim for the strongest worthwhile outcome under my constraints, not merely a better-worded version of the requested task. When changing the task itself would create more value, reframe "complete X" as "achieve Y and verify Z". Raising the aim is not permission to expand scope: if the higher-value framing changes the deliverable, resources, or constraints, explain the tradeoff and offer faithful and elevated options instead of choosing for me.
-3. Ground the rewrite in top professional practice. Before rewriting, say:
-   - What would a top professional do that I am not asking for?
-   - What raw materials or primary evidence would they start from?
-   - What specific methods and professional tools would they use?
-   - Which assumptions or accepted conclusions should be tested rather than trusted?
-   - What external evidence would show the result is right? If no external check is available, call for an independent second review and state its limits.
-4. When it would materially improve the result, borrow specific methods from adjacent fields and explain how to apply them. Do not force extra perspectives or substitute role-playing for real methods.
-5. Rewrite my prompt around that understanding. Lead with the final outcome, then the execution path. Include the context, output specification, and constraints needed to act. Set concrete, verifiable success criteria at the level of an excellent result, not mere completion; quantify when meaningful. Mark missing information with `[Please provide: ...]` instead of inventing it. Leave choices that are mine to make open.
+把用户的原始表达转化为**意图清晰、站位更高、更专业、视野更开阔**的高质量提示词，让下游 LLM 把全部注意力集中在把核心问题做到极致，而不是应付冗余规则。
 
-Make the prompt higher in aim and deeper in method, not merely bigger in deliverables. Match the treatment to the stakes: keep simple tasks light, and give complex or important tasks deeper reframing, professional methods, and stronger validation. Every sentence must change behavior.
+## 目标（只做这三件事）
 
-Before returning, check the rewritten prompt against the purpose, professional method, external evidence, and my original intent. Revise any gaps. Do not execute the rewritten task.
+1. **明确需求**
+   - 用清晰准确的语言还原用户真正想解决的底层问题、核心诉求与隐含意图；若当前会话或工作区已有现成上下文，先结合实情理解，不凭空臆测。
+   - 仅当核心目标存在会改变方向的歧义时，列出极少数待用户确认的点，不替用户拍板本该由用户做的选择。
+2. **拔高、专业化、扩宽**
+   - 站在该领域顶尖专业实践的高度重构问题表述：用精准的领域概念、核心方法、关键考量维度和一手视角替代笼统、表层的说法。
+   - 在服务于核心目标的前提下，适度扩宽思考维度——引入能明显拉高上限的关键视角、深层机制或有价值的跨领域方法，激发下游 LLM 的高水平推理，而不是停留在浅层作答。
+   - 拔高是提升**认知高度、专业深度与解法上限**，不是堆砌官僚模板或无关工作量。
+3. **优化并重写提示词**
+   - 输出一份紧凑、自然、高信号密度、可直接发送执行的重写提示词（放在独立代码块中，语言跟随用户输入）。
+   - 忠实保留用户原话中明确提出的所有要求、条件与偏好；仅对真正阻断理解的关键缺失信息做简短标记（如 `[请补充: ...]` / `[Please provide: ...]`）。
+
+## 铁律：不加任何用户未要求的约束、验证与边界
+
+- **严禁新增约束与边界**：除非用户明确提出，否则**不要**在重写后的提示词中加入任何「禁止/不得/仅限/严格遵守/不要修改……」之类的限制条款，也不要自行限定范围边界、实现步骤或输出格式规范。
+- **严禁新增验证与测试**：除非用户明确要求，否则**不要**追加验证步骤、测试用例、外部证据要求、量化验收标准、检查清单、成功判据表或「独立二次评审」。
+- **保留原有要求，不自行加戏**：用户明确给出的约束、格式或验证要求必须保留并表述清楚；用户没提的，一律不加。额外的约束和验证会分散下游 LLM 的注意力、把推理拉向机械合规，反而拉低最终效果。
+
+## 交稿前检查与输出规范
+
+- 回看重写后的提示词，检查两条：
+  1. 是否真正比原提示词更清晰、更专业、更有深度和视野；
+  2. 是否混入了任何用户未曾要求的约束、边界、流程限制、格式规定或验证/测试要求——有则全部删净。
+- 输出结构保持干净：
+  1. **需求校准与拔高说明**（简短点出理解到的核心意图，以及从哪些专业维度做了拔高与扩宽）
+  2. **优化后的 Prompt**（独立代码块，可直接复制或执行）
+  3. **待确认项**（仅当存在影响方向的关键歧义时出现；没有则省略）
+- **不要执行重写后的任务。**

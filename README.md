@@ -1,6 +1,6 @@
 # RyuuAISkill
 
-RyuuAISkill 是我长期维护的 Agent Skill 合集。它以显式的 `/ryuuji-ai-skill` 为统一入口，保留完整的 `/poteto-mode`，并提供存储审计、项目级按需 MCP 和多 agent 用户级提示词迁移。
+RyuuAISkill 是我长期维护的 Agent Skill 合集。它以显式的 `/ryuuji-ai-skill` 为统一入口，保留完整的 `/poteto-mode`，并提供存储审计、仓库梳理与交接、项目级按需 MCP 和多 agent 用户级提示词迁移。
 
 Claude Code 是首要目标平台；仓库同时保留 pstack 对其他 harness 的兼容说明。
 
@@ -21,7 +21,8 @@ Claude Code 是首要目标平台；仓库同时保留 pstack 对其他 harness 
 | [`/poteto-mode`](./skills/poteto-mode/SKILL.md) | 原有的完整工程编排入口，可独立使用 |
 | [`/storage-audit`](./skills/storage-audit/SKILL.md) | 只读分析目录冗余、缓存、压缩包副本和存储空间 |
 | [`/agent-prompt-sync`](./skills/agent-prompt-sync/SKILL.md) | 分析各 agent 的用户级提示词，展示预期内容并生成独立普通文件 |
-| [`/sharpen`](./skills/sharpen/SKILL.md) | 校准目标和真实意图，深化但不扩大任务，并重写提示词 |
+| [`/sharpen`](./skills/sharpen/SKILL.md) | 明确需求并优化、拔高、专业化、扩宽重写提示词（不擅自追加约束或验证） |
+| [`/clean-handoff`](./skills/clean-handoff/SKILL.md) | 梳理仓库与仓库外 AI 临时产物，高自治清理并维护持久化单活交接文档 `docs/REPO_HANDOFF.md` |
 | [Scoped MCP 约定](./skills/ryuuji-ai-skill/references/scoped-mcp.md) | 使用项目子代理的 inline `mcpServers`，在任务期间连接 MCP |
 | [独立 MCP 会话](./skills/ryuuji-ai-skill/references/independent-mcp.md) | 使用独立 `claude -p` 进程和显式 MCP 配置执行一次性任务 |
 | [`tests/scoped-mcp`](./tests/scoped-mcp/) | 验证两种隔离方式的 MCP 生命周期、权限和清理 |
@@ -55,7 +56,8 @@ RyuuAI 目前这样路由：
 
 - 存储分析 → `storage-audit`。
 - 用户级提示词分析、精简或同步 → `agent-prompt-sync`。
-- 需要校准意图、深化或重写提示词 → `sharpen`。
+- 需要明确需求，或优化、拔高、专业化、重写提示词 → `sharpen`。
+- 仓库梳理、清理内外 AI 临时垃圾并生成持久化进度/交接汇总 → `clean-handoff`。
 - 需要任务级 MCP → 对应的预注册项目 agent 或独立 `claude -p` 进程。
 - 其他请求 → 只进入一次 `poteto-mode`。
 
@@ -97,6 +99,22 @@ skill 读取现有提示词，分析共同内容和各 agent 的附加内容，�
 
 [`ryuuji-user-prompt.md`](./skills/agent-prompt-sync/references/ryuuji-user-prompt.md) 可作为共同基础的模板。只有明确要求更新模板时才会修改它。
 
+### 优化与拔高提示词
+
+```text
+/sharpen 帮我写一份新计费服务的接入文档
+```
+
+skill 只做三件事：明确需求、站在专业实践高度拔高/专业化/扩宽问题表述、输出紧凑可直接执行的重写提示词。严禁擅自添加用户未要求的约束、边界、格式规范或验证/测试清单，避免分散下游 LLM 注意力；不自动执行重写后的任务。
+
+### 仓库梳理与持久化交接
+
+```text
+/clean-handoff 梳理当前仓库，清理内外 AI 临时产物并更新交接文档
+```
+
+skill 覆盖仓库内（未跟踪临时产物、`.gitignore` 补全、已合并干净的分支/worktree、轻量零引用清理）与仓库外 4 类关联目标（孤儿 worktree、`%TEMP%`/`/tmp` 临时产物、AI 工具关联本仓库的散落 scratch、父目录同族备份/导出包）。按 A/B/C 分级高自治执行，改后运行仓库验证，并将进度追踪、冷启动交接与历次梳理汇总持续写入单活文档 `docs/REPO_HANDOFF.md`；默认不自动 commit，永不自动 push。外部扫描规则与模板见 [`external-artifacts.md`](./skills/clean-handoff/references/external-artifacts.md) 和 [`handoff-template.md`](./skills/clean-handoff/references/handoff-template.md)。
+
 ## 设计思路
 
 ### 薄入口，单次路由
@@ -125,7 +143,8 @@ RyuuAISkill 是独立的公开仓库，不设置指向原 fork 的上游同步�
 skills/
   ryuuji-ai-skill/     # 统一入口和 scoped MCP 约定
   agent-prompt-sync/   # 提示词分析、完整内容预览与普通文件写入
-  sharpen/             # 校准意图、深化任务并重写提示词
+  clean-handoff/       # 仓库梳理、内外 AI 临时产物清理与持久化交接
+  sharpen/             # 明确需求并优化、拔高、专业化重写提示词
   storage-audit/       # 只读存储审计扩展
   poteto-mode/         # poteto 编排、playbooks 和状态脚本
   principle-*/         # poteto 原则叶子 skills

@@ -1,6 +1,6 @@
 ---
 name: ryuuji-ai-skill
-description: RyuuAI's explicit entry for poteto-mode workflows, project-scoped MCP tasks, storage audits, agent prompt migrations, and task sharpening. Use for /ryuuji-ai-skill or requests to enter RyuuAI.
+description: RyuuAI's explicit entry for poteto-mode workflows, project-scoped MCP tasks, storage audits, agent prompt migrations, task sharpening, and repo cleanup with persistent handoffs. Use for /ryuuji-ai-skill or requests to enter RyuuAI.
 disable-model-invocation: true
 ---
 
@@ -14,7 +14,8 @@ Handle a request that clearly matches one of these extensions by reading the ref
 
 - **Storage audit.** Directory redundancy, reclaimable space, archive copies, or storage cleanup analysis. Read `../storage-audit/SKILL.md`.
 - **Agent prompt sync.** User-level prompt analysis, expected-content review, and writing standalone agent prompt files. Read `../agent-prompt-sync/SKILL.md`.
-- **Sharpen.** Clarify the user's goal, deepen the task without expanding its scope, and rewrite the prompt without executing it. Read `../sharpen/SKILL.md`.
+- **Sharpen.** Clarify the user's intent, elevate/professionalize/broaden the prompt, and rewrite it without adding unrequested constraints, boundaries, or verification, and without executing it. Read `../sharpen/SKILL.md`.
+- **Clean handoff.** Tidy a repository, clean in-repo and out-of-repo AI temporary artifacts and merged clean worktrees, and maintain persistent progress, handoff, and cleanup summaries in `docs/REPO_HANDOFF.md`. Read `../clean-handoff/SKILL.md`.
 - **Project-scoped MCP.** A task needs an MCP server only for delegated work. For a subagent in the current session, read `references/scoped-mcp.md` and select the matching pre-registered project agent. For a separate `claude -p` process, read `references/independent-mcp.md`. Choose one isolation mode and run the task outside the parent chat.
 
 For a mixed request, split it into explicit tasks and route each task once.
