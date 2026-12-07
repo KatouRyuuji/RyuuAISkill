@@ -13,12 +13,13 @@ disable-model-invocation: true
 
 | Agent | 用户级文件 | 写入形式 |
 |---|---|---|
-| Claude Code | `~/.claude/CLAUDE.md` | Markdown |
+| Claude Code | `~/.claude/CLAUDE.md`（若存在 `~/.claude-alt/CLAUDE.md` 等备用配置一并纳入） | Markdown |
 | Codex | `~/.codex/AGENTS.md` | Markdown |
 | Cursor | `~/.cursor/rules/ryuuji.mdc` | `alwaysApply: true` frontmatter 加 Markdown |
+| Antigravity | `~/.gemini/config/GEMINI.md` | Markdown |
 | OpenCode | `~/.config/opencode/AGENTS.md` | Markdown |
 
-同时读取已有的 Claude `~/.claude/rules/*.md`、Cursor 其他 `.mdc`、Codex `AGENTS.override.md` 和 OpenCode `instructions` 引用的文件，把它们纳入分析。不要主动新建 Codex override。
+同时读取已有的 Claude `~/.claude/rules/*.md`、Cursor 其他 `.mdc`、Codex `AGENTS.override.md`、Antigravity `~/.gemini/GEMINI.md` 与 `~/.gemini/config/rules/*.md`、OpenCode `instructions` 引用的文件，把它们纳入分析。不要主动新建 Codex override，也不要为本机未安装的 Agent 凭空创建目录。
 
 ## 流程
 
