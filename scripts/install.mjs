@@ -58,6 +58,7 @@ async function collectItems(repoRoot, targetRoot) {
   const items = [];
   for (const group of groups) {
     const sourceRoot = join(repoRoot, group);
+    if (!(await exists(sourceRoot))) continue;
     const entries = await readdir(sourceRoot, { withFileTypes: true });
     entries.sort((a, b) => a.name.localeCompare(b.name));
     for (const entry of entries) {
@@ -196,7 +197,7 @@ export async function install(
 }
 
 function usage() {
-  return "Usage: node scripts/install.mjs --target <agent-config-directory> [--force]\n\nInstalls all skills and agents, excluding node_modules. Existing modified targets are refused unless --force is set; forced updates keep a backup.";
+  return "Usage: node scripts/install.mjs --target <agent-config-directory> [--force]\n\nInstalls all skills (and agents when present), excluding node_modules. Existing modified targets are refused unless --force is set; forced updates keep a backup.";
 }
 
 async function main() {

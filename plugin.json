@@ -1,21 +1,21 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "pstack",
-  "version": "0.15.36",
-  "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+  "name": "ryuuaiskill",
+  "version": "2.0.0",
+  "description": "Lean, orthogonal personal agent skill collection with explicit invocation, scoped MCP isolation, interactive HTML reporting, and workspace hygiene workflows.",
   "author": {
-    "name": "Lauren Tan"
+    "name": "KatouRyuuji"
   },
-  "homepage": "https://github.com/cursor/plugins/tree/main/pstack",
-  "repository": "https://github.com/cursor/plugins",
+  "homepage": "https://github.com/KatouRyuuji/RyuuAISkill",
+  "repository": "https://github.com/KatouRyuuji/RyuuAISkill",
   "license": "MIT",
   "keywords": [
-    "pstack",
-    "poteto-mode",
-    "workflow",
-    "principles",
-    "agent-style",
-    "subagents",
-    "unslop"
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "antigravity",
+    "mcp",
+    "workflow"
   ]
 }
